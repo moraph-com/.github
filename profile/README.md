@@ -20,8 +20,7 @@ Moraph is one accountable technology partner for **financial services, healthcar
 SaaS applications for regulated work, resell, implement and manage the partner platforms around them, and run both
 around the clock.
 
-Headquartered in New York, Moraph has about 1,250 people in eleven offices across ten countries: New York, Washington,
-Ottawa, Mexico City, Buenos Aires, London, Sydney, Auckland, Manila, Mumbai and Yerevan.
+Moraph is headquartered in New York; its offices are listed at [www.moraph.com/contact](https://www.moraph.com/contact).
 
 ### How we're organized
 
@@ -31,8 +30,7 @@ Ottawa, Mexico City, Buenos Aires, London, Sydney, Auckland, Manila, Mumbai and 
 | [Healthcare Solutions](https://www.moraph.com/healthcare) | [Global Resilience Operations](https://www.moraph.com/globalresilience) (24/7 network, security and technical assistance) |
 | [Government Solutions](https://www.moraph.com/government) | [Data Trust & Governance Labs](https://www.moraph.com/datatrustgovernancelabs) (data, privacy and AI governance) |
 
-Client workloads are hosted in sovereign regions in the United States, the United Kingdom and Australia. See the
-[Trust Center](https://trust.moraph.com) for how we protect client data.
+See the [Trust Center](https://trust.moraph.com) for how we protect client data.
 
 ### What we build
 
@@ -45,6 +43,8 @@ Client workloads are hosted in sovereign regions in the United States, the Unite
 | Moraph Clinical Trials | Find a study on ClinicalTrials.gov and keep your own study visits, reminders and check-ins on your device. | iPhone, iPad, Mac, Apple Watch, Android |
 | Moraph Field | Offline-first assigned work for inspectors, enumerators, outreach and field staff. | iPhone, iPad, Mac, Apple Watch, Android |
 | Moraph Onboard | Account applicants and new hires keep their links and documents; staff see onboarding queues, exceptions and pipelines. | iPhone, iPad, Mac, Apple Watch, Android |
+| Moraph Vantage | A live 3D globe of flights, ships, satellites, launches, trains, weather and world events, in the browser. | [vantage.moraph.com](https://vantage.moraph.com) |
+| Nuclear Forces Reference | A sourced reference on the nine nuclear-armed states, their forces, doctrine, and command and control. | [nuclear.moraph.com](https://nuclear.moraph.com) |
 
 Application repositories are private. Our [solutions catalog](https://www.moraph.com/solutions) lists the proprietary SaaS
 and managed partner platforms we offer.
@@ -60,8 +60,9 @@ Tools we built for our own work and maintain in the open (Apache-2.0):
 
 ### How we work
 
-- **Issue forms.** Every repository uses the organization's issue forms: Bug, Feature, Task, Epic and Initiative. Each
-  form sets the matching GitHub issue type and new reports start with the `needs-triage` label.
+- **Issue templates.** Every repository without its own offers the organization's templates: Bug, Feature request,
+  Work item, Decision needed, Epic and Initiative. Templates set the matching GitHub issue type where there is one, and
+  new feature requests start with the `needs-triage` label.
 - **Hierarchy.** Work is organized as **Initiative** (a portfolio-level outcome spanning a quarter or more) &gt; **Epic**
   (a shippable body of work) &gt; **Feature / Task / Bug**, linked as sub-issues. Blocking relationships are recorded as
   issue dependencies.
