@@ -30,17 +30,14 @@ body:
         - [ ] 
     validations:
       required: true
-  - type: dropdown
+  # Free text on purpose: a fixed list of quarters goes stale every January and needs a yearly edit.
+  # This stays current with no upkeep, so do not turn it back into a dropdown of dates.
+  - type: input
     id: quarter
     attributes:
       label: Target quarter
-      options:
-        - 2026 Q4
-        - 2027 Q1
-        - 2027 Q2
-        - 2027 Q3
-        - 2027 Q4
-        - Later
+      description: The quarter you expect to deliver the outcome, as year and quarter (for example, 2028 Q2), or "Later" if it is not yet planned.
+      placeholder: YYYY Qn
     validations:
       required: true
   - type: textarea
