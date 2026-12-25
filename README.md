@@ -18,11 +18,12 @@ The special `.github` repository of the [moraph-com](https://github.com/moraph-c
 - Issue chooser links (`config.yml`): Moraph website (https://www.moraph.com); Get in touch (https://www.moraph.com/contact); Report a security vulnerability (https://trust.moraph.com); Service status (https://status.moraph.com). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
-- A pull request check (`.github/workflows/ci.yml`) that rejects commits carrying AI co-author or "Generated with" lines.
+- Pull request checks (`.github/workflows/ci.yml`): one rejects commits carrying AI co-author or "Generated with" lines; another (`issue-templates`) fails when an issue form or template is broken, since GitHub silently drops a broken one from the chooser.
+- Shared labels (`.github/labels.json`: `needs-triage`, `needs-info`, `blocked`, `security`, …) and `scripts/sync-labels.sh`, which creates any that are missing in every non-archived moraph-com repository (`--check` only reports).
 
 ## Tech stack
 
-Markdown, Markdown issue templates and GitHub issue-form YAML, plus one GitHub Actions workflow. No build or runtime.
+Markdown, Markdown issue templates and GitHub issue-form YAML, a JSON label manifest, one GitHub Actions workflow (two jobs) and one Bash script (`gh`, `jq`). No build or runtime.
 
 ## Repository structure
 
@@ -36,10 +37,12 @@ profile/moraph-mark.svg                     the organization's mark, used by the
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
+.github/labels.json                         shared labels for every repository (name, colour, description)
 .github/pull_request_template.md            default pull request template
-.github/workflows/ci.yml                    pull request check: no AI credit lines in commits
+.github/workflows/ci.yml                    pull request checks: no AI credit lines in commits; issue forms and templates parse
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
+scripts/sync-labels.sh                      create the shared labels in every repository (--check: report only)
 ```
 
 ## Getting started
