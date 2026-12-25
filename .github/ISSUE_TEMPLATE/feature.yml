@@ -1,33 +1,52 @@
 name: Feature request
-description: Propose new functionality or an improvement.
-title: "[Feature]: "
+description: Propose new functionality or an improvement, written so a business reader understands it cold.
 type: Feature
 labels: [needs-triage]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Title:** the outcome in plain words, under about 80 characters, starting with a verb (Add, Let, Make, Stop). No code names or prefixes: the issue type already says this is a Feature.
+
+        Write every field above "Technical details" for a reader who is not an engineer. Never paste passwords, keys, tokens or anyone's personal details.
+  - type: textarea
+    id: summary
+    attributes:
+      label: In plain English
+      description: Two to four sentences. What this feature is and what will be different once it exists. No technical terms.
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Who is affected
+      description: Which customers, staff or partners need this, roughly how many, and what it costs them today (time, money, risk, complaints).
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
       label: Problem
-      description: What problem are you trying to solve, and for whom? Describe the need, not the solution.
+      description: What problem are you trying to solve? Describe the need, not the solution.
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
       label: Proposal
-      description: What should we build? Include user flows, screens or API shapes if you have them.
+      description: What should we build, in plain words? Describe what people will be able to do. Screens, flows and API shapes go in "Technical details".
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives considered
-      description: Other approaches or workarounds you have considered.
+      description: Other approaches or workarounds, and why they fall short.
   - type: textarea
     id: acceptance
     attributes:
-      label: Acceptance criteria
-      description: How we will know this is done.
+      label: What "done" looks like
+      description: Statements a non-engineer could check for themselves, and how we will confirm it worked after it goes live.
       value: |
         - [ ] 
         - [ ] 
@@ -36,5 +55,10 @@ body:
   - type: textarea
     id: context
     attributes:
-      label: Additional context
-      description: Links, related issues, screenshots or evidence.
+      label: Related work and evidence
+      description: Links to related issues, customer requests, screenshots or measurements.
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical details
+      description: For engineers. Where in the system, user flows, screens, API shapes, constraints. A non-technical reader can stop above this field.
