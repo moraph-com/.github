@@ -86,5 +86,5 @@ time to nonprofits, community lenders, clinics and small public bodies.
 - Press: [www.moraph.com/newsroom](https://www.moraph.com/newsroom)
 - Offices: [www.moraph.com/contact](https://www.moraph.com/contact)
 - Support for clients: [support.moraph.com](https://support.moraph.com) · Service status: [status.moraph.com](https://status.moraph.com)
-- Security reports: [security@moraph.com](mailto:security@moraph.com) or each repository's private vulnerability reporting; see our [security policy](https://github.com/moraph-com/.github/blob/main/SECURITY.md).
+- Security reports: email [security@moraph.com](mailto:security@moraph.com). Moraph's disclosure policy: [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting); see also our [security policy](https://github.com/moraph-com/.github/blob/main/SECURITY.md).
   Do not open a public issue for a vulnerability.
