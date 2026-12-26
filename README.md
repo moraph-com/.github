@@ -65,12 +65,7 @@ Changes take effect as soon as they reach `main`: the profile on https://github.
 
 ## Security
 
-Please do not report a vulnerability in a public issue. Report it privately:
-
-- Email **security@moraph.com**, the contact published in [www.moraph.com/.well-known/security.txt](https://www.moraph.com/.well-known/security.txt).
-- Moraph's disclosure policy: [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting).
-
-The full policy is [SECURITY.md](SECURITY.md).
+Report vulnerabilities privately as [SECURITY.md](SECURITY.md) says; never in a public issue.
 
 ## License / ownership
 
