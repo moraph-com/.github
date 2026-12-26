@@ -36,6 +36,7 @@ profile/moraph-mark.svg                     the organization's mark, used by the
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
+.github/dependabot.yml                      Dependabot: weekly updates of the pinned GitHub Actions
 .github/pull_request_template.md            default pull request template
 .github/workflows/ci.yml                    pull request check: no AI credit lines in commits
 README.md                                   this file
