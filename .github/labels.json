@@ -1,0 +1,47 @@
+[
+  {
+    "name": "needs-triage",
+    "color": "fbca04",
+    "description": "New issue that has not been reviewed and prioritised yet"
+  },
+  {
+    "name": "needs-info",
+    "color": "d876e3",
+    "description": "Waiting for more information from the reporter"
+  },
+  {
+    "name": "blocked",
+    "color": "b60205",
+    "description": "Cannot progress until another issue or decision is resolved"
+  },
+  {
+    "name": "security",
+    "color": "d93f0b",
+    "description": "Security risk or hardening"
+  },
+  {
+    "name": "accessibility",
+    "color": "f143ab",
+    "description": "Barrier affecting people with disabilities"
+  },
+  {
+    "name": "performance",
+    "color": "0e8a16",
+    "description": "Speed, latency, memory or cost efficiency"
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Improvements or additions to documentation"
+  },
+  {
+    "name": "design",
+    "color": "c5def5",
+    "description": "UI, UX or visual design work"
+  },
+  {
+    "name": "dependencies",
+    "color": "0366d6",
+    "description": "Updates to dependencies or third-party packages"
+  }
+]
