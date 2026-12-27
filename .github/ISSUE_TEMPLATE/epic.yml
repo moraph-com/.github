@@ -1,24 +1,41 @@
 name: Epic
-description: A shippable body of work that groups Features, Tasks and Bugs (as sub-issues).
-title: "[Epic]: "
+description: A shippable body of work that groups Features, Tasks and Bugs (as sub-issues), written so a business reader understands it cold.
 type: Epic
 body:
   - type: markdown
     attributes:
       value: |
         An Epic is a shippable body of work. Add its Features, Tasks and Bugs as **sub-issues**, and add the Epic itself as a sub-issue of its **Initiative**.
+
+        **Title:** the outcome in plain words, under about 80 characters, starting with a verb (Launch, Let, Move, Replace). No code names or prefixes: the issue type already says this is an Epic.
+
+        Write every field above "Technical details" for a reader who is not an engineer.
+  - type: textarea
+    id: summary
+    attributes:
+      label: In plain English
+      description: Two to four sentences. What this body of work is and what will be different when it ships. No technical terms.
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Who is affected
+      description: Which customers, staff or partners this changes things for, roughly how many, and what it costs them today.
+    validations:
+      required: true
   - type: textarea
     id: outcome
     attributes:
-      label: Outcome
-      description: What is true for users or the business when this Epic ships?
+      label: What "done" looks like
+      description: What is true for users or the business when this Epic ships? Statements a non-engineer could check for themselves.
     validations:
       required: true
   - type: textarea
     id: scope
     attributes:
       label: Scope
-      description: The pieces of work in scope. Convert each to a sub-issue as it is picked up.
+      description: The pieces of work in scope, in plain words. Convert each to a sub-issue as it is picked up.
       value: |
         - [ ] 
         - [ ] 
@@ -28,15 +45,20 @@ body:
     id: out-of-scope
     attributes:
       label: Out of scope
-      description: What this Epic deliberately does not cover.
+      description: Related things a reader might assume are covered, and where they are tracked instead.
   - type: textarea
     id: metrics
     attributes:
       label: Success metrics
-      description: How we will measure that the outcome was achieved.
+      description: What we will measure after it ships, for how long, and what result counts as success.
   - type: input
     id: initiative
     attributes:
       label: Parent initiative
       description: Link to the Initiative this Epic contributes to, if any.
       placeholder: https://github.com/moraph-com/<repo>/issues/<n>
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical details
+      description: For engineers. Systems touched, architecture notes, constraints. A non-technical reader can stop above this field.
