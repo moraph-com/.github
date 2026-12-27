@@ -1,6 +1,7 @@
 name: Initiative
 description: A portfolio-level outcome spanning a quarter or more; parent of Epics. Written so a business reader understands it cold.
 type: Initiative
+labels: [needs-triage]
 body:
   - type: markdown
     attributes:
@@ -43,7 +44,7 @@ body:
     attributes:
       label: Success metrics
       description: Measurable signals that the outcome has been achieved, each with a number and a time frame.
-      value: |
+      placeholder: |
         - [ ] 
     validations:
       required: true
