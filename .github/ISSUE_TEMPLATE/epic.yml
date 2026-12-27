@@ -1,6 +1,7 @@
 name: Epic
 description: A shippable body of work that groups Features, Tasks and Bugs (as sub-issues), written so a business reader understands it cold.
 type: Epic
+labels: [needs-triage]
 body:
   - type: markdown
     attributes:
@@ -36,7 +37,7 @@ body:
     attributes:
       label: Scope
       description: The pieces of work in scope, in plain words. Convert each to a sub-issue as it is picked up.
-      value: |
+      placeholder: |
         - [ ] 
         - [ ] 
     validations:
