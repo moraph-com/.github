@@ -47,7 +47,7 @@ body:
     attributes:
       label: What "done" looks like
       description: Statements a non-engineer could check for themselves, and how we will confirm it worked after it goes live.
-      value: |
+      placeholder: |
         - [ ] 
         - [ ] 
     validations:
