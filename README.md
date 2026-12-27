@@ -19,6 +19,7 @@ The special `.github` repository of the [moraph-com](https://github.com/moraph-c
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
 - A pull request check (`.github/workflows/ci.yml`) that rejects commits carrying AI co-author or "Generated with" lines.
+- A quarterly workflow (`.github/workflows/target-quarters.yml`) that keeps the Initiative form's Target quarter choices starting at the current quarter: on the first day of each quarter it opens a pull request with the new list, or an issue if it cannot.
 
 ## Tech stack
 
@@ -39,6 +40,9 @@ profile/moraph-mark.svg                     the organization's mark, used by the
 .github/dependabot.yml                      Dependabot: weekly updates of the pinned GitHub Actions
 .github/pull_request_template.md            default pull request template
 .github/workflows/ci.yml                    pull request check: no AI credit lines in commits
+.github/workflows/target-quarters.yml       each quarter: proposes the Initiative form's new Target quarter list
+scripts/target-quarters.sh                  rolls the Target quarter choices forward (current quarter, next seven, Later)
+scripts/test-target-quarters.sh             tests target-quarters.sh on copies of the form
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 ```
