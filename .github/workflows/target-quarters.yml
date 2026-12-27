@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
   issues: write
@@ -40,9 +41,7 @@ jobs:
         run: |
           branch="automation/target-quarters-${FIRST// /-}"
           title="Start the Initiative form's Target quarter list at $FIRST"
-          body="The quarter before $FIRST has ended, so the Initiative form now offers $FIRST and the seven quarters after it, then Later. Made by .github/workflows/target-quarters.yml with scripts/target-quarters.sh.
-
-          Pull requests opened by this workflow do not start the CI checks on their own: push an empty commit or close and reopen it if the checks are required."
+          body="The quarter before $FIRST has ended, so the Initiative form now offers $FIRST and the seven quarters after it, then Later. Made by .github/workflows/target-quarters.yml with scripts/target-quarters.sh."
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
@@ -50,6 +49,10 @@ jobs:
           if git push -f origin "$branch" &&
              gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f head="${GITHUB_REPOSITORY_OWNER}:$branch" -f state=open -q '.[0].html_url' | grep -q . ||
              gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" --title "$title" --body "$body"; then
+            # A pull request opened with the workflow token starts no pull_request checks; start CI on
+            # the branch instead, so its checks show on the pull request's head commit.
+            gh workflow run ci.yml --ref "$branch" ||
+              echo "::warning::Could not start CI on $branch: push an empty commit to the pull request to start its checks."
             exit 0
           fi
           echo "::warning::Could not open a pull request; opening an issue instead."
