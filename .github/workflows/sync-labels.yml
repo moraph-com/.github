@@ -1,0 +1,55 @@
+name: Sync labels
+
+# Every Monday, create the shared labels (.github/labels.json) in every non-archived moraph-com
+# repository that lacks one (scripts/sync-labels.sh), so a repository made since the last run gets
+# needs-triage and the other labels the issue templates apply. Each label it creates is logged as
+# "created: <repo> <label>".
+#
+# The workflow token cannot write labels in other repositories, so the job uses an installation
+# token of the organization's GitHub App, which needs Issues: write and Metadata: read on all
+# repositories. Set these once on this repository (or the organization):
+#   variable ORG_APP_CLIENT_ID   the App's client ID
+#   secret   ORG_APP_PRIVATE_KEY the App's private key (PEM)
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-labels
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the script
+        run: bash scripts/test-sync-labels.sh
+      - name: Check the App is configured
+        env:
+          CLIENT_ID: ${{ vars.ORG_APP_CLIENT_ID }}
+          HAS_KEY: ${{ secrets.ORG_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ -z "$CLIENT_ID" ] || [ "$HAS_KEY" != "true" ]; then
+            echo "::error::Set the ORG_APP_CLIENT_ID variable and the ORG_APP_PRIVATE_KEY secret (the organization's GitHub App) so this job can write labels in every repository."
+            exit 1
+          fi
+      - name: Get an organization App token
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.ORG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ORG_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-issues: write
+          permission-metadata: read
+      - name: Create missing labels
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: bash scripts/sync-labels.sh
