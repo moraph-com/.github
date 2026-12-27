@@ -72,7 +72,9 @@ Tools we built for our own work and maintain in the open (Apache-2.0):
 - **Pull requests.** Every pull request links its issue with `Closes #<n>` and follows the
   [pull request template](https://github.com/moraph-com/.github/blob/main/.github/pull_request_template.md).
 - **Labels.** Shared labels across repositories (`needs-triage`, `needs-info`, `blocked`, `security`, `accessibility`,
-  `performance`, `documentation`, `design`, `dependencies`, …), plus `platform:*` and `area:*` labels per repository.
+  `performance`, `documentation`, `design`, `dependencies`), kept in
+  [labels.json](https://github.com/moraph-com/.github/blob/main/.github/labels.json), plus `platform:*` and `area:*`
+  labels per repository.
 
 ### Moraph for Good
 
