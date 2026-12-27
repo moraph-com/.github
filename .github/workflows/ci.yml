@@ -27,3 +27,50 @@ jobs:
             echo "$bad"
             exit 1
           fi
+
+  # GitHub drops a broken template from the chooser of every moraph-com repo without telling anyone.
+  issue-templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The runner image ships python3-yaml; install it only if a future image drops it.
+      - name: Make sure PyYAML is there
+        run: python3 -c "import yaml" || { sudo apt-get update -q && sudo apt-get install -y -q python3-yaml; }
+      - name: Check issue forms and templates
+        shell: python3 {0}
+        run: |
+          import pathlib, sys, yaml
+          files = [f for f in sorted(pathlib.Path(".github/ISSUE_TEMPLATE").iterdir()) if f.suffix in (".yml", ".yaml", ".md")]
+          bad = [] if files else ["no templates found"]
+          for f in files:
+              try:
+                  text = f.read_text(encoding="utf-8")
+                  if f.suffix == ".md":
+                      parts = text.split("---\n", 2)
+                      text = parts[1] if len(parts) == 3 and not parts[0] else ""
+                  data = yaml.safe_load(text)
+                  assert isinstance(data, dict), "no YAML mapping (.md files need front matter between --- lines)"
+                  need = ["name", "about"] if f.suffix == ".md" else [] if f.stem == "config" else ["name", "description", "body"]
+                  missing = [k for k in need if not data.get(k)]
+                  assert not missing, f"missing or empty: {', '.join(missing)}"
+                  if "body" in need:
+                      assert isinstance(data["body"], list), "body is not a list"
+                      for n, item in enumerate(data["body"], 1):
+                          kind = item.get("type") if isinstance(item, dict) else None
+                          assert kind in ("markdown", "input", "textarea", "dropdown", "checkboxes"), f"body item {n}: unknown type {kind!r}"
+                          attrs = item.get("attributes") or {}
+                          key = "value" if kind == "markdown" else "label"
+                          assert attrs.get(key), f"body item {n} ({kind}): missing attributes.{key}"
+                          if kind in ("dropdown", "checkboxes"):
+                              opts = attrs.get("options")
+                              assert isinstance(opts, list) and opts, f"body item {n} ({kind}): needs a non-empty attributes.options list"
+                      ids = [item["id"] for item in data["body"] if "id" in item]
+                      assert len(ids) == len(set(ids)), f"repeated body id: {sorted({i for i in ids if ids.count(i) > 1})}"
+              except Exception as e:
+                  bad.append(f"{f}: {e}")
+          for b in bad:
+              print("::error::" + b.replace("\n", " "))
+          print(f"{len(files)} templates checked, {len(bad)} broken")
+          sys.exit(bool(bad))
