@@ -10,7 +10,8 @@
 # Only a label that is really absent from the repository's list counts as missing, so a
 # transient API error is never mistaken for one.
 #
-# Run it as the organization's GitHub App (a fleet Mac's gh), never a personal account.
+# Run it as the organization's GitHub App, never a personal account: .github/workflows/sync-labels.yml
+# runs it weekly with an App installation token; by hand, use a fleet Mac's gh.
 set -euo pipefail
 
 org=moraph-com
