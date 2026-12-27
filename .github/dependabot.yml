@@ -1,0 +1,9 @@
+# Keeps the GitHub Actions pinned by commit SHA in .github/workflows/ current.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
