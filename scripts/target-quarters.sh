@@ -5,10 +5,23 @@
 # list is already current).
 #
 #   scripts/target-quarters.sh [YYYY-MM-DD] [form]
+#   scripts/target-quarters.sh --first [form]
 #
 # The date defaults to today (UTC), the form to .github/ISSUE_TEMPLATE/initiative.yml.
+# --first prints the form's first choice and changes nothing (the workflow names its branch and
+# pull request with it). Either way, a form with no options list under id: quarter exits 65.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
+if [[ ${1:-} == --first ]]; then
+  form=${2:-$here/../.github/ISSUE_TEMPLATE/initiative.yml}
+  first=$(awk '/^ *id: *quarter *$/ { inq = 1 }
+    inq && /^ *options: *$/ { o = 1; next }
+    o && /^ *- / { sub(/^ *- */, ""); print; exit }
+    o { exit }' "$form")
+  [[ -n $first ]] || { echo "no options list under id: quarter in $form" >&2; exit 65; }
+  printf '%s\n' "$first"
+  exit 0
+fi
 day=${1:-$(date -u +%F)}
 form=${2:-$here/../.github/ISSUE_TEMPLATE/initiative.yml}
 [[ $day =~ ^([0-9]{4})-([0-9]{2})-[0-9]{2}$ ]] || { echo "not a YYYY-MM-DD date: $day" >&2; exit 64; }
