@@ -1,0 +1,7 @@
+name: Fixture
+description: Test fixture for check-issue-templates.rb
+body:
+  - type: text
+    id: summary
+    attributes:
+      label: Summary

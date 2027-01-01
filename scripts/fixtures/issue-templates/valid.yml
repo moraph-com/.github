@@ -1,0 +1,26 @@
+name: Fixture
+description: Test fixture for check-issue-templates.rb
+body:
+  - type: markdown
+    attributes:
+      value: Intro text.
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: dropdown
+    id: area_1
+    attributes:
+      label: Area
+      options:
+        - Web
+        - iOS
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched first
+        - label: I read the docs
