@@ -1,0 +1,8 @@
+name: Fixture
+description: Test fixture for check-issue-templates.rb
+body:
+  - type: markdown
+    attributes:
+      value: Intro text.
+    validations:
+      required: true
