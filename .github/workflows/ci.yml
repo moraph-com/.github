@@ -5,6 +5,10 @@ on:
     # edited: a squash merge writes the pull request's title and body to main, so check them again
     # whenever they change.
     types: [opened, synchronize, reopened, edited]
+  # Pushes to main as well, so the target-quarters job below turns main red once a quarter ends
+  # without the roll-forward, even if no pull request is open.
+  push:
+    branches: [main]
   # Also started on a branch by target-quarters.yml: a pull request opened with the workflow token
   # starts no pull_request run, but a workflow_dispatch from that token does.
   workflow_dispatch:
@@ -57,3 +61,19 @@ jobs:
         run: bash scripts/test-check-issue-templates.sh
       - name: Check issue forms and templates
         run: ruby scripts/check-issue-templates.rb .github/ISSUE_TEMPLATE
+
+  # target-quarters.yml rolls the Initiative form forward on the 1st of each quarter, but a job that
+  # never starts (on 1 January 2027 a billing lock kept it from starting) leaves no trace. This check
+  # needs no schedule: any pull request or push fails once the form's first choice is a past quarter.
+  target-quarters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the roll-forward script
+        run: bash scripts/test-target-quarters.sh
+      - name: Check the Initiative form starts at a quarter that has not ended
+        run: |
+          bash scripts/target-quarters.sh --check ||
+            { echo "::error::The Initiative form's first Target quarter has ended: run scripts/target-quarters.sh (or the Target quarters workflow) and merge the roll-forward pull request"; exit 1; }

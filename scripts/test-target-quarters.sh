@@ -22,4 +22,12 @@ check "form without quarter list refused (65)" '[ "$code" -eq 65 ] && cmp -s "$t
 bash "$here/target-quarters.sh" --first "$tmp/c.yml" >/dev/null 2>&1; code=$?
 check "first choice of a form without quarter list refused (65)" '[ "$code" -eq 65 ]'
 check "first choice read as 2027 Q1" '[ "$(bash "$here/target-quarters.sh" --first "$tmp/a.yml")" = "2027 Q1" ]'
+bash "$here/target-quarters.sh" --check 2027-04-01 "$tmp/a.yml" >/dev/null 2>&1; code=$?
+check "check fails when the first choice has ended" '[ "$code" -eq 1 ]'
+bash "$here/target-quarters.sh" --check 2027-03-31 "$tmp/a.yml" >/dev/null 2>&1; code=$?
+check "check passes with the current quarter first" '[ "$code" -eq 0 ]'
+bash "$here/target-quarters.sh" --check 2026-12-31 "$tmp/a.yml" >/dev/null 2>&1; code=$?
+check "check passes with a future quarter first" '[ "$code" -eq 0 ]'
+bash "$here/target-quarters.sh" --check 2027-01-01 "$tmp/c.yml" >/dev/null 2>&1; code=$?
+check "check of a form without quarter list refused (65)" '[ "$code" -eq 65 ]'
 exit "$fail"

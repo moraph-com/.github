@@ -3,7 +3,8 @@ name: Target quarters
 # On the first day of each quarter, roll the Initiative form's "Target quarter" choices forward so
 # the first is the current quarter (scripts/target-quarters.sh), and propose it as a pull request.
 # If the pull request cannot be opened (for example Actions may not create pull requests here),
-# open an issue instead, so the change is never silently missed.
+# open an issue instead. Neither runs if the job never starts, so ci.yml's target-quarters job also
+# fails every pull request and push to main once the form's first choice is a quarter that has ended.
 on:
   schedule:
     - cron: "17 6 1 1,4,7,10 *"
