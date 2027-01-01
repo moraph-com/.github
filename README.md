@@ -46,6 +46,7 @@ profile/moraph-mark.svg                     the organization's mark, used by the
 .github/workflows/target-quarters.yml       each quarter: proposes the Initiative form's new Target quarter list
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
+scripts/check-commit-messages.sh            no AI credit lines in BASE..HEAD (--self-test: the pattern's samples); CI and fleet Macs
 scripts/sync-labels.sh                      create the shared labels in every repository (--check: report only)
 scripts/target-quarters.sh                  rolls the Target quarter choices forward (current quarter, next seven, Later)
 scripts/test-sync-labels.sh                 test for sync-labels.sh
