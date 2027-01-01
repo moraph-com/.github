@@ -91,8 +91,6 @@ Proprietary — © Moraph LLC. All rights reserved.
 
 What Moraph Factory's agents are working on in this repository, refreshed automatically (2027-01-01). Each issue holds the detail.
 
-**In progress**
-
-- [Find the next work in moraph-com/.github](https://github.com/moraph-com/.github/issues/51) (in progress)
+Nothing is in progress right now.
 
 <!-- /factory:current-work -->
