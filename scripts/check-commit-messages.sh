@@ -3,6 +3,8 @@
 #
 #   scripts/check-commit-messages.sh --self-test     test the pattern against must-match and must-pass samples
 #   scripts/check-commit-messages.sh BASE [HEAD]     check the messages of BASE..HEAD (HEAD defaults to HEAD)
+#   scripts/check-commit-messages.sh --text          check text on stdin, e.g. a pull request's title and
+#                                                    description, which a squash merge writes to main
 #
 # Exit 0 when clean, 1 when a line carries AI credit (or a sample is wrong), 2 on bad usage.
 # CI (.github/workflows/ci.yml, commit-messages job) runs both; a Mac runs the same while Actions is down.
@@ -83,7 +85,17 @@ EOF
 
 case "${1:-}" in
   --self-test) self_test; exit ;;
-  -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  --text)
+    # Line by line, so the ^-anchored trailer forms match; strip the CRs the web editor adds.
+    bad=$(tr -d '\r' | grep -iE "$AI_CREDIT_PATTERN" || true)
+    if [ -n "$bad" ]; then
+      echo "The text carries AI credit lines:"
+      printf '%s\n' "$bad"
+      exit 1
+    fi
+    echo "No AI credit lines in the text."
+    exit 0 ;;
+  -h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
   ''|-*) echo "usage: $0 --self-test | BASE [HEAD]" >&2; exit 2 ;;
 esac
 

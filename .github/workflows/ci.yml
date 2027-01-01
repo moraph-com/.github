@@ -2,6 +2,9 @@ name: CI
 
 on:
   pull_request:
+    # edited: a squash merge writes the pull request's title and body to main, so check them again
+    # whenever they change.
+    types: [opened, synchronize, reopened, edited]
   # Also started on a branch by target-quarters.yml: a pull request opened with the workflow token
   # starts no pull_request run, but a workflow_dispatch from that token does.
   workflow_dispatch:
@@ -31,6 +34,16 @@ jobs:
           HEAD_SHA=${HEAD_SHA:-$GITHUB_SHA}
           BASE_SHA=${BASE_SHA:-$(git merge-base "origin/$DEFAULT_BRANCH" "$HEAD_SHA")}
           bash scripts/check-commit-messages.sh "$BASE_SHA" "$HEAD_SHA" || { echo "::error::Commit messages carry AI credit lines; reword the commits before merging"; exit 1; }
+      # Squash merges make the pull request's title the commit subject and its body the message
+      # (squash_merge_commit_message = PR_BODY), so the description lands on main as well.
+      - name: Reject AI credit lines in the pull request title and description
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$PR_TITLE" "$PR_BODY" | bash scripts/check-commit-messages.sh --text ||
+            { echo "::error::The pull request title or description carries AI credit lines, and a squash merge puts them on main; edit the description to remove them"; exit 1; }
 
   # GitHub drops a broken template from the chooser of every moraph-com repo without telling anyone.
   issue-templates:
