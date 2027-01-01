@@ -100,8 +100,14 @@ jobs:
       - name: Check issue forms and templates
         shell: python3 {0}
         run: |
-          import pathlib, sys, yaml
-          files = [f for f in sorted(pathlib.Path(".github/ISSUE_TEMPLATE").iterdir()) if f.suffix in (".yml", ".yaml", ".md")]
+          import json, pathlib, sys, yaml
+          # GitHub drops an unknown label and ignores an issue type the org lacks, both without a
+          # word, so a typo here quietly stops triage. Labels come from labels.json (what
+          # sync-labels.yml creates); types are the org's enabled ones
+          # (gh api orgs/moraph-com/issue-types): update this list when they change.
+          known_labels = {l["name"] for l in json.loads(pathlib.Path(".github/labels.json").read_text(encoding="utf-8"))}
+          known_types = {"Task", "Bug", "Feature", "Initiative", "Epic"}
+          files =[f for f in sorted(pathlib.Path(".github/ISSUE_TEMPLATE").iterdir()) if f.suffix in (".yml", ".yaml", ".md")]
           bad = [] if files else ["no templates found"]
           for f in files:
               try:
@@ -114,6 +120,13 @@ jobs:
                   need = ["name", "about"] if f.suffix == ".md" else [] if f.stem == "config" else ["name", "description", "body"]
                   missing = [k for k in need if not data.get(k)]
                   assert not missing, f"missing or empty: {', '.join(missing)}"
+                  labels = data.get("labels") or []
+                  if isinstance(labels, str):
+                      labels = [l.strip() for l in labels.split(",") if l.strip()]
+                  unknown = [str(l) for l in labels if l not in known_labels]
+                  assert not unknown, f"label not in .github/labels.json: {', '.join(unknown)}"
+                  kind = data.get("type")
+                  assert kind is None or kind in known_types, f"issue type {kind!r} is not one of the org's types ({', '.join(sorted(known_types))})"
                   if "body" in need:
                       assert isinstance(data["body"], list), "body is not a list"
                       for n, item in enumerate(data["body"], 1):
