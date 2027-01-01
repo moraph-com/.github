@@ -4,10 +4,16 @@
 # Usage: ruby scripts/check-issue-templates.rb [folder]   (default .github/ISSUE_TEMPLATE)
 # Ruby, not Python: macOS ships Ruby with YAML (Psych) but its python3 has no PyYAML.
 # Written for Ruby 2.6 (macOS system Ruby) and later. Exit 0 if every file passes, 1 if any is broken.
+require "json"
 require "yaml"
 
 KINDS = %w[markdown input textarea dropdown checkboxes].freeze
 ID_RE = /\A[A-Za-z0-9_-]+\z/
+# GitHub drops an unknown label and ignores an issue type the org lacks, both without a word, so a
+# typo quietly stops triage. Labels come from labels.json (what sync-labels.yml creates); types are
+# the org's enabled ones (gh api orgs/moraph-com/issue-types): update this list when they change.
+LABELS = JSON.parse(File.read(File.expand_path("../.github/labels.json", __dir__))).map { |l| l["name"] }.freeze
+TYPES = %w[Task Bug Feature Initiative Epic].freeze
 
 # Returns the reason the file is broken, or nil.
 def problem(path)
@@ -24,6 +30,12 @@ def problem(path)
   need = md ? %w[name about] : stem == "config" ? [] : %w[name description body]
   missing = need.select { |k| data[k].nil? || data[k] == "" || data[k] == [] }
   return "missing or empty: #{missing.join(', ')}" unless missing.empty?
+  labels = data["labels"] || []
+  labels = labels.split(",").map(&:strip).reject(&:empty?) if labels.is_a?(String)
+  unknown = Array(labels).map(&:to_s).reject { |l| LABELS.include?(l) }
+  return "label not in .github/labels.json: #{unknown.join(', ')}" unless unknown.empty?
+  type = data["type"]
+  return "issue type #{type.inspect} is not one of the org's types (#{TYPES.sort.join(', ')})" unless type.nil? || TYPES.include?(type.to_s)
   return nil unless need.include?("body")
 
   body = data["body"]
