@@ -2,6 +2,9 @@ name: CI
 
 on:
   pull_request:
+    # edited: a squash merge writes the pull request's title and body to main, so check them again
+    # whenever they change.
+    types: [opened, synchronize, reopened, edited]
   # Also started on a branch by target-quarters.yml: a pull request opened with the workflow token
   # starts no pull_request run, but a workflow_dispatch from that token does.
   workflow_dispatch:
@@ -47,6 +50,7 @@ jobs:
           abc1234 Generated-by: Claude
           abc1234 Co-Authored-By: Claude Opus <noreply@anthropic.com>
           https://claude.ai/code/session_01ABCDEF
+          Co-Authored-By: Claude <noreply@anthropic.com>
           Claude-Session: https://claude.com/code/session_01ABCDEF
           EOF
           while IFS= read -r line; do
@@ -83,6 +87,21 @@ jobs:
           bad=$(git log --format='%h %B' "$BASE_SHA..$HEAD_SHA" | grep -iE "$AI_CREDIT_PATTERN" || true)
           if [ -n "$bad" ]; then
             echo "::error::Commit messages carry AI credit lines; reword the commits before merging:"
+            echo "$bad"
+            exit 1
+          fi
+      # Squash merges make the pull request's title the commit subject and its body the message
+      # (squash_merge_commit_message = PR_BODY), so the description lands on main as well.
+      - name: Reject AI credit lines in the pull request title and description
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # Line by line (grep reads lines), so the ^-anchored trailer forms match; strip CRs from the web editor.
+          bad=$(printf '%s\n' "$PR_TITLE" "$PR_BODY" | tr -d '\r' | grep -iE "$AI_CREDIT_PATTERN" || true)
+          if [ -n "$bad" ]; then
+            echo "::error::The pull request title or description carries AI credit lines, and a squash merge puts them on main; edit the description to remove them:"
             echo "$bad"
             exit 1
           fi
