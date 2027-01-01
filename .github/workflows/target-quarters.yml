@@ -30,7 +30,7 @@ jobs:
         id: roll
         run: |
           bash scripts/target-quarters.sh
-          first=$(awk '/id: *quarter/{q=1} q&&/options:/{getline; sub(/^ *- /,""); print; exit}' .github/ISSUE_TEMPLATE/initiative.yml)
+          first=$(bash scripts/target-quarters.sh --first)
           echo "first=$first" >>"$GITHUB_OUTPUT"
           git diff --quiet && echo "changed=false" >>"$GITHUB_OUTPUT" || echo "changed=true" >>"$GITHUB_OUTPUT"
       - name: Propose the change

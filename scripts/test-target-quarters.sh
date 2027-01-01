@@ -16,4 +16,10 @@ out=$(bash "$here/target-quarters.sh" 2029-10-01 "$tmp/b.yml")
 check "second run is a no-op"   'grep -q "^unchanged" <<<"$out"'
 bash "$here/target-quarters.sh" 2029-13-01 "$tmp/b.yml" 2>/dev/null; code=$?
 check "bad date refused"        '[ "$code" -eq 64 ]'
+sed 's/id: quarter/id: target/' "$form" >"$tmp/c.yml"; cp "$tmp/c.yml" "$tmp/c0.yml"
+bash "$here/target-quarters.sh" 2027-01-01 "$tmp/c.yml" 2>/dev/null; code=$?
+check "form without quarter list refused (65)" '[ "$code" -eq 65 ] && cmp -s "$tmp/c.yml" "$tmp/c0.yml"'
+bash "$here/target-quarters.sh" --first "$tmp/c.yml" >/dev/null 2>&1; code=$?
+check "first choice of a form without quarter list refused (65)" '[ "$code" -eq 65 ]'
+check "first choice read as 2027 Q1" '[ "$(bash "$here/target-quarters.sh" --first "$tmp/a.yml")" = "2027 Q1" ]'
 exit "$fail"

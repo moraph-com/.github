@@ -1,0 +1,7 @@
+name: Fixture
+description: Test fixture for check-issue-templates.rb
+body:
+  - type: input
+    id: my summary
+    attributes:
+      label: Summary
