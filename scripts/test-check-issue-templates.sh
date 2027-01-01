@@ -25,6 +25,8 @@ duplicate-ids.yml|1|repeated body id: summary
 duplicate-options.yml|1|body item 1 (dropdown): repeated option: Web
 bad-id.yml|1|id "my summary" may only use A-Z, a-z, 0-9, _ and -
 markdown-validations.yml|1|validations are not allowed on markdown
+unknown-label.md|1|label not in .github/labels.json: needs-triaged
+unknown-type.md|1|issue type "Bugg" is not one of the org's types
 EOF
 out=$(GITHUB_ACTIONS= ruby "$here/check-issue-templates.rb" "$here/../.github/ISSUE_TEMPLATE" 2>&1); got=$?
 if [ "$got" -eq 0 ] && grep -qF "7 templates checked, 0 broken" <<<"$out"; then

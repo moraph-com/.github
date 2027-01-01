@@ -46,8 +46,8 @@ profile/moraph-mark.svg                     the organization's mark, used by the
 .github/workflows/target-quarters.yml       each quarter: proposes the Initiative form's new Target quarter list
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
-scripts/check-issue-templates.rb            checks issue forms and templates in a folder as GitHub reads them (Ruby: YAML ships on macOS)
-scripts/fixtures/issue-templates/           one valid and several broken forms for test-check-issue-templates.sh
+scripts/check-issue-templates.rb            checks issue forms and templates as GitHub reads them, and that their labels and types exist (Ruby)
+scripts/fixtures/issue-templates/           one valid and several broken forms and templates for test-check-issue-templates.sh
 scripts/sync-labels.sh                      create the shared labels in every repository (--check: report only)
 scripts/target-quarters.sh                  rolls the Target quarter choices forward (current quarter, next seven, Later)
 scripts/test-check-issue-templates.sh       tests check-issue-templates.rb on each fixture and on the real templates
