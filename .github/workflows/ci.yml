@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  # No AI credit in history: main is never rewritten, so stop co-author trailers before they merge.
+  # No AI credit in history: stop co-author trailers before they merge. Rewriting main to take them
+  # out afterwards changes every later commit id, so it is a last resort (done once, January 2027).
   commit-messages:
     runs-on: ubuntu-latest
     env:
